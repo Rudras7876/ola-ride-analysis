@@ -1,13 +1,9 @@
--- =====================================================================
--- OLA BOOKINGS PROJECT : YOUR 25 QUERIES (matches your table ola.booking)
--- Run ola_fix_column_types.sql ONCE before these queries.
--- Tip: select ONE query and press Ctrl + Enter to run only that query.
--- =====================================================================
+
 USE ola;
 
-/* =====================================================================
+
    SECTION A: BASIC QUERIES (Q1-Q10)
-   ===================================================================== */
+
 
 -- Q1. Retrieve all successful bookings
 SELECT * FROM booking WHERE Booking_Status = 'Success';
@@ -58,10 +54,9 @@ FROM booking
 WHERE incomplete_ride = 'Yes';
 
 
-/* =====================================================================
+
    SECTION B: BUSINESS KPI QUERIES (Q11-Q15)
-   Skills: conditional aggregation (CASE WHEN), date functions
-   ===================================================================== */
+
 
 -- Q11. What are the overall success rate, failure rate and total revenue?
 -- Why it matters: headline numbers for the dashboard KPI cards and README.
@@ -120,10 +115,10 @@ GROUP BY Vehicle_Type
 ORDER BY revenue_per_km DESC;
 
 
-/* =====================================================================
+
    SECTION C: WINDOW FUNCTIONS (Q16-Q20)
    Skills: LAG, DENSE_RANK, SUM() OVER, running totals
-   ===================================================================== */
+  
 
 -- Q16. How do daily bookings change day over day, and what is the 7-day trend?
 -- (The dataset covers one month, so month-over-month is not possible.)
@@ -201,10 +196,10 @@ FROM booking
 WHERE Booking_Status = 'Success';
 
 
-/* =====================================================================
+
    SECTION D: CTE-BASED BUSINESS ANALYSIS (Q21-Q25)
    Skills: multi-step CTEs, joins, segmentation, Pareto analysis
-   ===================================================================== */
+
 
 -- Q21. How do one-time, repeat and loyal customers compare in count and revenue?
 WITH cust AS (
